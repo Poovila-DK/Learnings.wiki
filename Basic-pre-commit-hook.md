@@ -80,3 +80,22 @@ check_patterns_in_line() {
 file_path="your_file.txt"  # Replace with your file path
 patterns=("pattern1" "pattern2" "pattern3")
 check_patterns_in_line "$file_path" "${patterns[@]}"
+
+
+
+######
+
+#!/bin/bash
+
+given_string="your_given_string"
+word_file="your_word_file.txt"
+
+# Iterate through staged files
+for staged_file in $(git diff --staged --name-only); do
+    # Check if both the given string and any word from the word file are present in the same line
+    if grep -q "$given_string" "$staged_file" && grep -q -f "$word_file" "$staged_file"; then
+        echo "Both the given string '$given_string' and at least one word from '$word_file' are present in the same line of $staged_file."
+        # Add further actions if needed
+    fi
+done
+
